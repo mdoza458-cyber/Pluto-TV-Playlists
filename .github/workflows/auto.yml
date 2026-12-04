@@ -1,3 +1,4 @@
+
 name: Auto Pluto Update
 
 on:
@@ -7,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   build:
@@ -37,8 +37,3 @@ jobs:
           git add .
           git commit -m "Auto update playlist" || echo "No changes"
           git push --force
-
-      - name: Keepalive Workflow
-        uses: gautamkrishnar/keepalive-workflow@v2
-        with:
-          gh_token: ${{ secrets.PAT_TOKEN }}
